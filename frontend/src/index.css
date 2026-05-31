@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@layer base {
+  :root {
+    --brand: #1a6bcc;
+    --brand-dark: #1558b0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans bg-slate-50 text-slate-900 antialiased;
+  }
+  .dark body,
+  .dark {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-brand-500 text-white rounded-lg
+           text-sm font-medium hover:bg-brand-600 active:scale-95 transition-all
+           cursor-pointer border-none shadow-sm shadow-brand-500/20 disabled:opacity-50
+           disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 border border-slate-200
+           text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50
+           active:scale-95 transition-all cursor-pointer bg-white
+           dark:border-slate-700 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg
+           text-sm font-medium hover:bg-red-600 active:scale-95 transition-all cursor-pointer;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white border border-slate-200/80 rounded-xl p-4 shadow-sm
+           dark:bg-slate-900 dark:border-slate-700/60;
+  }
+  .card-hover {
+    @apply card hover:shadow-md hover:border-brand-200 dark:hover:border-brand-700 transition-all duration-200;
+  }
+
+  /* ── Status badges ── */
+  .badge-normal   { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300; }
+  .badge-high     { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300; }
+  .badge-low      { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300; }
+  .badge-critical { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300; }
+
+  /* ── Severity ── */
+  .sev-normal   { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-400 dark:ring-emerald-700; }
+  .sev-mild     { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400 dark:ring-yellow-700; }
+  .sev-moderate { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 ring-1 ring-orange-200 dark:bg-orange-900/30 dark:text-orange-400 dark:ring-orange-700; }
+  .sev-severe   { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 ring-1 ring-red-300 dark:bg-red-900/30 dark:text-red-400 dark:ring-red-700; }
+  .sev-critical { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800 ring-1 ring-red-400 dark:bg-red-900/50 dark:text-red-300 dark:ring-red-600; }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-all bg-white placeholder:text-slate-400
+           dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100 dark:placeholder:text-slate-500;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-700 mb-1.5 dark:text-slate-300;
+  }
+
+  /* ── Progress bar ── */
+  .progress {
+    @apply h-2 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-800;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700;
+  }
+
+  /* ── Gradient cards ── */
+  .gradient-blue  { @apply bg-gradient-to-br from-brand-500 to-blue-600 text-white; }
+  .gradient-green { @apply bg-gradient-to-br from-emerald-500 to-teal-600 text-white; }
+  .gradient-amber { @apply bg-gradient-to-br from-amber-400 to-orange-500 text-white; }
+  .gradient-red   { @apply bg-gradient-to-br from-red-500 to-rose-600 text-white; }
+
+  /* ── Animations ── */
+  .fade-in  { animation: fadeIn 0.3s ease; }
+  .slide-up { animation: slideUp 0.4s ease; }
+
+  /* ── Table ── */
+  .data-table { @apply w-full text-sm; }
+  .data-table th { @apply text-left text-xs font-semibold text-slate-500 uppercase tracking-wide pb-2 border-b border-slate-100 dark:border-slate-700 dark:text-slate-400; }
+  .data-table td { @apply py-2.5 border-b border-slate-50 text-slate-700 dark:border-slate-800 dark:text-slate-300; }
+  .data-table tr:last-child td { @apply border-0; }
+
+  /* ── Notification dot ── */
+  .notif-dot {
+    @apply absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px]
+           font-bold rounded-full flex items-center justify-center;
+  }
+
+  /* ── Skeleton ── */
+  .skeleton { @apply bg-slate-200 rounded animate-pulse dark:bg-slate-700; }
+
+  /* ── Chat bubble ── */
+  .chat-user {
+    @apply ml-auto max-w-[80%] bg-brand-500 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm;
+  }
+  .chat-ai {
+    @apply mr-auto max-w-[80%] bg-slate-100 text-slate-800 rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm
+           dark:bg-slate-800 dark:text-slate-200;
+  }
+}
+
+@keyframes fadeIn  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  .card { break-inside: avoid; box-shadow: none; border: 1px solid #e2e8f0; }
+  body { font-size: 12px; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-slate-100 dark:bg-slate-800; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full hover:bg-slate-400 dark:bg-slate-600; }
+
+/* Recharts tweaks */
+.recharts-tooltip-wrapper { outline: none; }

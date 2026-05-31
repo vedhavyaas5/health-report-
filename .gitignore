@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads (user files — never commit)
+backend/uploads/
+
+# Environment files (contain secrets)
+.env
+!.env.example
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.cache/
+
+# Editor
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# EasyOCR model cache
+.EasyOCR/
